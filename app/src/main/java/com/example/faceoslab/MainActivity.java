@@ -159,6 +159,7 @@ public class MainActivity extends ComponentActivity {
     private boolean enrolling;
     private volatile String cameraStatus = "等待开启摄像头";
     private boolean updatingNavigation = false;
+    private Thread comparisonThread;
     private volatile int workerCount = 2;
     private volatile boolean graphOptimized=true;
     private final AtomicLong analyzedFrames=new AtomicLong(0);
@@ -1390,10 +1391,38 @@ public class MainActivity extends ComponentActivity {
         experimentStatsText.setLineSpacing(dp(4), 1f);
         statsBody.addView(experimentStatsText);
 
-        MaterialButton stress = primaryButton("运行调度测试");
+        MaterialButton stress = primaryButton("限流对照测试");
         stress.setOnClickListener(v -> {
-            for (int i = 0; i < 100; i++) dispatcher.submit(System.nanoTime(), "scheduler_stress");
-            toast("调度测试已提交");
+            if (comparisonThread != null) {
+                toast("正在测试，请稍候");
+                return;
+            }
+            final int workers = workerCount;
+            stress.setEnabled(false);
+            stress.setText("测试中…");
+            comparisonThread = new Thread(() -> {
+                String result;
+                try {
+                    result = FrameDispatcher.compareScheduling(workers);
+                } catch (InterruptedException cancelled) {
+                    Thread.currentThread().interrupt();
+                    return;
+                } catch (IllegalStateException error) {
+                    result = error.getMessage();
+                }
+                final String message = result;
+                runOnUiThread(() -> {
+                    comparisonThread = null;
+                    if (isFinishing() || isDestroyed()) return;
+                    stress.setEnabled(true);
+                    stress.setText("限流对照测试");
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle("限流对照结果")
+                            .setMessage(message)
+                            .setPositiveButton("确定", null).show();
+                });
+            }, "scheduler-comparison");
+            comparisonThread.start();
         });
         statsBody.addView(stress);
 
@@ -2129,6 +2158,7 @@ public class MainActivity extends ComponentActivity {
     }
 
     @Override protected void onDestroy() {
+        if (comparisonThread != null) comparisonThread.interrupt();
         super.onDestroy();
         mainHandler.removeCallbacks(statusTicker);
         if (cameraProvider != null) cameraProvider.unbindAll();
