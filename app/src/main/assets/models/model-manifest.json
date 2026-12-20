@@ -1,0 +1,175 @@
+{
+  "package": "FaceOSLab 2.3.7-apple",
+  "models": [
+    {
+      "file": "det_500m.onnx",
+      "size_bytes": 2524817,
+      "sha256": "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a",
+      "graph_inputs": [
+        {
+          "name": "input.1",
+          "shape": [
+            1,
+            3,
+            "?",
+            "?"
+          ],
+          "elem_type": 1
+        }
+      ],
+      "graph_outputs": [
+        {
+          "name": "443",
+          "shape": [
+            12800,
+            1
+          ],
+          "elem_type": 1
+        },
+        {
+          "name": "468",
+          "shape": [
+            3200,
+            1
+          ],
+          "elem_type": 1
+        },
+        {
+          "name": "493",
+          "shape": [
+            800,
+            1
+          ],
+          "elem_type": 1
+        },
+        {
+          "name": "446",
+          "shape": [
+            12800,
+            4
+          ],
+          "elem_type": 1
+        },
+        {
+          "name": "471",
+          "shape": [
+            3200,
+            4
+          ],
+          "elem_type": 1
+        },
+        {
+          "name": "496",
+          "shape": [
+            800,
+            4
+          ],
+          "elem_type": 1
+        },
+        {
+          "name": "449",
+          "shape": [
+            12800,
+            10
+          ],
+          "elem_type": 1
+        },
+        {
+          "name": "474",
+          "shape": [
+            3200,
+            10
+          ],
+          "elem_type": 1
+        },
+        {
+          "name": "499",
+          "shape": [
+            800,
+            10
+          ],
+          "elem_type": 1
+        }
+      ],
+      "opsets": [
+        {
+          "domain": "",
+          "version": 11
+        }
+      ]
+    },
+    {
+      "file": "minifasnet_v2.onnx",
+      "size_bytes": 1746107,
+      "sha256": "6ddec04c380a218f2e64ab2a84ced0edba8786f5991af009862c177791eba3ef",
+      "graph_inputs": [
+        {
+          "name": "input",
+          "shape": [
+            "batch",
+            3,
+            80,
+            80
+          ],
+          "elem_type": 1
+        }
+      ],
+      "graph_outputs": [
+        {
+          "name": "logits",
+          "shape": [
+            "batch",
+            3
+          ],
+          "elem_type": 1
+        }
+      ],
+      "opsets": [
+        {
+          "domain": "",
+          "version": 12
+        }
+      ]
+    },
+    {
+      "file": "w600k_mbf.onnx",
+      "size_bytes": 13616099,
+      "sha256": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f",
+      "graph_inputs": [
+        {
+          "name": "input.1",
+          "shape": [
+            "None",
+            3,
+            112,
+            112
+          ],
+          "elem_type": 1
+        }
+      ],
+      "graph_outputs": [
+        {
+          "name": "516",
+          "shape": [
+            1,
+            512
+          ],
+          "elem_type": 1
+        }
+      ],
+      "opsets": [
+        {
+          "domain": "",
+          "version": 11
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "det_500m.onnx": "InsightFace buffalo_sc",
+    "w600k_mbf.onnx": "InsightFace buffalo_sc",
+    "minifasnet_v2.onnx": "ONNX export of 2.7_80x80_MiniFASNetV2.pth (Silent-Face-Anti-Spoofing)"
+  },
+  "verification": "Expected SHA-256 values match OnnxModelRegistry.java. See README.md for setup.",
+  "license": "Model weights are excluded from this repository. Check upstream terms before use or redistribution."
+}

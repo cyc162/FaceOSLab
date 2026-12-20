@@ -1,0 +1,9 @@
+<resources>
+    <color name="face_blue">#2A69DC</color>
+    <color name="face_blue_dark">#1E56B8</color>
+    <color name="face_background">#F5F7FA</color>
+    <color name="face_surface">#FFFFFF</color>
+    <color name="face_text">#1C232E</color>
+    <color name="face_secondary">#697381</color>
+    <color name="face_border">#E6EAF0</color>
+</resources>

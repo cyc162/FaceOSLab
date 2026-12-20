@@ -1,0 +1,44 @@
+# Android Studio and local SDK
+.idea/
+*.iml
+.gradle/
+.kotlin/
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+build/
+out/
+*.apk
+*.aab
+*.apks
+*.hprof
+*.log
+
+# Credentials and signing
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+key.properties
+keystore.properties
+signing.properties
+
+# Local model files and experiment data
+/incoming_models/
+*.onnx
+*.pth
+*.pt
+*.tflite
+*.zip
+*.csv
+*.db
+*.db-*
+*.sqlite*
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
